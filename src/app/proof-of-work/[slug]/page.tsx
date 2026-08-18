@@ -2,7 +2,7 @@ import React from 'react';
 import HeaderNavigation from '@/components/sections/header-navigation';
 import Footer from '@/components/sections/footer';
 import Link from 'next/link';
-import { ExternalLink, Github, ArrowLeft, Trophy } from 'lucide-react';
+import { ExternalLink, Github, ArrowLeft } from 'lucide-react';
 import { getProjectBySlug, projects } from '../projects';
 import { HeroVideoDialog } from '@/components/ui/hero-video-dialog';
 
@@ -46,8 +46,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <p className="mb-2 text-sm text-zinc-500 dark:text-zinc-400">{project.year}</p>
 
           {project.hackathon && (
-            <div className="mb-6 inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 dark:border-amber-800/40 dark:bg-amber-950/30 dark:text-amber-300">
-              <Trophy className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="mb-6 inline-block rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 dark:border-amber-800/40 dark:bg-amber-950/30 dark:text-amber-300">
               <span>
                 {project.hackathon}
                 {project.hackathonTrack ? ` • ${project.hackathonTrack}` : ''}

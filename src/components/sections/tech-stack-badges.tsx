@@ -1,79 +1,78 @@
 import React from "react";
-import {
-  SiTypescript,
-  SiPython,
-  SiNextdotjs,
-  SiOpenai,
-  SiSolidity,
-  SiSupabase,
-  SiPostgresql,
-  SiDocker,
-} from "react-icons/si";
 
-const techStack = [
+const skillCategories = [
   {
-    name: "typescript",
-    icon: SiTypescript,
-    color: "text-[#3178C6]",
+    category: "languages",
+    skills: ["javascript", "typescript", "python", "rust", "solidity"],
   },
   {
-    name: "python",
-    icon: SiPython,
-    color: "text-[#3776AB]",
+    category: "frontend",
+    skills: ["react.js", "next.js", "tailwind css"],
   },
   {
-    name: "next.js",
-    icon: SiNextdotjs,
-    color: "text-black dark:text-white",
+    category: "backend & ai",
+    skills: [
+      "node.js",
+      "express.js",
+      "flask",
+      "fastapi",
+      "openai",
+      "langchain",
+      "hugging face",
+    ],
   },
   {
-    name: "openai / mcp",
-    icon: SiOpenai,
-    color: "text-emerald-600 dark:text-emerald-400",
+    category: "web3",
+    skills: [
+      "ethereum",
+      "base",
+      "solana",
+      "stellar",
+      "somnia",
+      "sui",
+      "solidity",
+      "the graph",
+    ],
   },
   {
-    name: "solidity / uhi",
-    icon: SiSolidity,
-    color: "text-zinc-700 dark:text-zinc-300",
+    category: "data",
+    skills: ["postgresql", "supabase", "redis", "mongodb"],
   },
   {
-    name: "supabase",
-    icon: SiSupabase,
-    color: "text-[#3ECF8E]",
+    category: "devops & cloud",
+    skills: ["git", "github", "docker", "vercel"],
   },
   {
-    name: "postgresql",
-    icon: SiPostgresql,
-    color: "text-[#4169E1]",
-  },
-  {
-    name: "docker",
-    icon: SiDocker,
-    color: "text-[#2496ED]",
+    category: "tools & ai",
+    skills: ["cursor", "claude", "chatgpt", "codex", "postman"],
   },
 ];
 
 const TechStackBadges = () => {
   return (
-    <section>
-      <h2 className="mb-6 text-base font-medium text-foreground dark:text-white sm:text-lg">
-        generally i be with:
+    <section className="space-y-6">
+      <h2 className="text-xl font-bold lowercase text-zinc-900 dark:text-white sm:text-2xl">
+        skills:
       </h2>
-      <div className="mb-6 flex flex-wrap gap-2.5">
-        {techStack.map((tech) => {
-          const Icon = tech.icon;
-          return (
-            <div
-              key={tech.name}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-center text-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 sm:px-4"
-            >
-              <Icon className={`h-4 w-4 ${tech.color}`} />
-              <span className="text-xs font-medium text-zinc-900 dark:text-zinc-100 sm:text-sm">
-                {tech.name}
-              </span>
+
+      <div className="space-y-4">
+        {skillCategories.map((group) => (
+          <div key={group.category} className="space-y-2">
+            <h3 className="text-xs font-semibold lowercase tracking-wide text-zinc-500 dark:text-zinc-400">
+              {group.category}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700"
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </section>
   );

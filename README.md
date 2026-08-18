@@ -6,12 +6,15 @@ A modern, minimalist portfolio website showcasing my work as an AI-First & Web3 
 
 I'm Shivam Soni, an AI-first and Web3 software engineer based in Sagar, India. I build developer tools, autonomous AI agents, workflow automation systems, and smart contracts using TypeScript, Python, Next.js, OpenAI APIs, Model Context Protocol (MCP), and Solidity.
 
-## Tech Stack
+## Technical Skills
 
-- **Frontend & Full Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS
-- **AI & Developer Tooling**: Model Context Protocol (MCP), OpenAI Responses API, Claude 3.5 Sonnet, LangChain, Structured Outputs
-- **Smart Contracts & DeFi**: Solidity, Uniswap v4 Hooks (UHI9), Stacks/Clarity, Stellar/Soroban, ZK Proofs (Circom/Groth16)
-- **Databases & DevOps**: Supabase, PostgreSQL, Docker, Git, Vercel
+- **Languages**: JavaScript, TypeScript, Python, Rust, Solidity
+- **Frontend**: React.js, Next.js, Tailwind CSS
+- **Backend & AI**: Node.js, Express.js, Flask, FastAPI, OpenAI, LangChain, Hugging Face
+- **Web3**: Ethereum, Base, Solana, Stellar, Somnia, Sui, Solidity, The Graph
+- **Data**: PostgreSQL, Supabase, Redis, MongoDB
+- **DevOps & Cloud**: Git, GitHub, Docker, Vercel
+- **Tools & AI**: Cursor, Claude, ChatGPT, Codex, Postman
 
 ## Experience & Programs
 
@@ -21,6 +24,7 @@ I'm Shivam Soni, an AI-first and Web3 software engineer based in Sagar, India. I
 
 ## Certifications & Graduations
 
+- **AI Automation Associate — Certificate of Internship** (Oct 2025 – Jan 2026): Fiveral Ventures LLP (LLPIN: ACK-9607) — Production AI workflows and backend automation.
 - **Programmable Money on Arc Bootcamp** (June – July 2026): Presented by Arc & Encode Club — Stablecoin payments, smart contracts, and cross-border settlement.
 - **Stellar Journey to Mastery Program** (Feb – Apr 2026, Issued June 2026): Graduation by Rise In & Stellar — Soroban smart contract development and dApp architecture.
 

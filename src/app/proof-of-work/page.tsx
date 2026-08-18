@@ -1,7 +1,7 @@
 import React from 'react';
 import HeaderNavigation from '@/components/sections/header-navigation';
 import Footer from '@/components/sections/footer';
-import { ExternalLink, Github, Trophy } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import Link from 'next/link';
 import { projects } from './projects';
 
@@ -39,8 +39,7 @@ export default function ProofOfWorkPage() {
                     </div>
 
                     {project.hackathon && (
-                      <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
-                        <Trophy className="h-3.5 w-3.5 shrink-0" />
+                      <div className="mb-3 text-xs font-medium text-amber-700 dark:text-amber-400">
                         <span>
                           {project.hackathon}
                           {project.hackathonTrack ? ` — ${project.hackathonTrack}` : ''}
@@ -90,21 +89,6 @@ export default function ProofOfWorkPage() {
                   </div>
                 </article>
               ))}
-            </div>
-
-            <div className="mt-12 rounded-lg border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-                want to see all 50+ repositories? check out my{' '}
-                <a
-                  href="https://github.com/ShivamSoni20"
-                  className="font-medium text-black underline decoration-zinc-200 decoration-4 transition-colors hover:text-zinc-700 dark:text-white dark:decoration-zinc-700 dark:hover:text-zinc-300"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  github profile
-                </a>
-                {' '}for open source contributions and experiments.
-              </p>
             </div>
 
             <div className="mt-12 h-px w-full bg-zinc-300 dark:bg-zinc-800" />
