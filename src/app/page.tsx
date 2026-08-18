@@ -2,6 +2,7 @@ import HeaderNavigation from '@/components/sections/header-navigation';
 import HeroIntro from '@/components/sections/hero-intro';
 import TechStackBadges from '@/components/sections/tech-stack-badges';
 import ExperienceTimeline from '@/components/sections/experience-timeline';
+import CertificationsSection from '@/components/sections/certifications';
 import GithubContributions from '@/components/sections/github-contributions';
 import ContactCta from '@/components/sections/contact-cta';
 import Footer from '@/components/sections/footer';
@@ -20,6 +21,8 @@ export default function Page() {
           </div>
           
           <ExperienceTimeline />
+          
+          <CertificationsSection />
           
           <div className="mt-12 sm:mt-16">
             <GithubContributions />

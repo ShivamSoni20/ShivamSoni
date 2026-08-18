@@ -18,10 +18,14 @@
 - Smart Contracts & DeFi: Uniswap v4 Hooks (UHI9), EVM/Solidity, Stacks (Clarity), Stellar (Soroban), Zero-Knowledge Proofs (Circom/Groth16, BN254)
 - Databases & Infrastructure: Supabase, PostgreSQL, MongoDB, Docker, Git, Cursor, n8n, Vercel
 
-## Experience Highlights
+## Experience & Programs
 - [Uniswap Hook Incubator (UHI9)](https://atrium.academy) (2026): Selected for the intensive Uniswap v4 hook incubator by Atrium Academy & Uniswap Foundation. Built custom AMM hooks, tranche-based liquidity models (StructuredYield), and impermanent loss protection reserves.
 - [AI Automation Associate at Fiveral Ventures LLP](https://fiveral.com) (Oct 2025 – Jan 2026): Engineered production AI-powered automation workflows, LLM API integrations, Python scripts, and webhook event-driven pipelines.
 - [Independent Full Stack & AI Engineer](https://github.com/ShivamSoni20) (2024 – Present): Building developer tooling, multi-agent coordination systems, and decentralized applications across global hackathons.
+
+## Certifications & Graduations
+- [Programmable Money on Arc Bootcamp](https://encode.club) (June – July 2026): Presented by Arc & Encode Club — Completed bootcamp on programmable money, stablecoin rails, and merchant settlement.
+- [Stellar Journey to Mastery Program](https://www.risein.com/certificates/rHXxxHMp) (Feb – Apr 2026, Issued June 2026): Verified Certificate of Graduation by Rise In & Stellar for Soroban smart contracts and dApp engineering.
 
 ## Top Projects & Proof of Work
 

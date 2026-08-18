@@ -13,11 +13,16 @@ I'm Shivam Soni, an AI-first and Web3 software engineer based in Sagar, India. I
 - **Smart Contracts & DeFi**: Solidity, Uniswap v4 Hooks (UHI9), Stacks/Clarity, Stellar/Soroban, ZK Proofs (Circom/Groth16)
 - **Databases & DevOps**: Supabase, PostgreSQL, Docker, Git, Vercel
 
-## Experience Highlights
+## Experience & Programs
 
 - **Uniswap Hook Incubator (UHI9)** (2026): Selected by Atrium Academy & Uniswap Foundation for intensive Uniswap v4 hook development and IL insurance primitives.
 - **AI Automation Associate** (Oct 2025 - Jan 2026): Fiveral Ventures LLP — Built production AI-powered automation workflows integrating LLM APIs, Python, and webhook event-driven systems.
 - **Independent Full Stack & AI Engineer** (2024 - Present): Building developer tools, AI agents, and decentralized applications across global hackathons.
+
+## Certifications & Graduations
+
+- **Programmable Money on Arc Bootcamp** (June – July 2026): Presented by Arc & Encode Club — Stablecoin payments, smart contracts, and cross-border settlement.
+- **Stellar Journey to Mastery Program** (Feb – Apr 2026, Issued June 2026): Graduation by Rise In & Stellar — Soroban smart contract development and dApp architecture.
 
 ## Featured Hackathon Projects
 
