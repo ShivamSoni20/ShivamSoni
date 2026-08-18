@@ -1,0 +1,217 @@
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  hackathon?: string;
+  hackathonTrack?: string;
+  description: string;
+  tech: string[];
+  github?: string;
+  live?: string;
+  image?: string;
+  links?: { label: string; href: string }[];
+  video?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "ambiguity-compiler",
+    title: "Ambiguity Compiler",
+    year: "July 2026",
+    hackathon: "OpenAI Build Week",
+    hackathonTrack: "Developer Tools Track",
+    description:
+      "An MCP-powered developer tool that converts vague, ambiguous software issue descriptions into competing behavioral contracts, generates test cases where they disagree, and locks the intended behavior with human approval before Codex writes code.",
+    tech: [
+      "TypeScript",
+      "Model Context Protocol (MCP)",
+      "OpenAI Responses API",
+      "Codex",
+      "OpenRouter",
+      "Node.js",
+      "Vite",
+    ],
+    github: "https://github.com/ShivamSoni20/AmbiguityCompiler",
+    live: "https://ambiguity-compiler.vercel.app",
+  },
+  {
+    slug: "structured-yield-hook",
+    title: "StructuredYield — Uniswap v4 Hook",
+    year: "June 2026",
+    hackathon: "Atrium Academy — Uniswap Hook Incubator (UHI9)",
+    hackathonTrack: "Impermanent Loss & Yield Systems",
+    description:
+      "A Uniswap v4 Hook that splits standard LP liquidity positions into two tranches: Principal Tokens (PT-LP, protected against impermanent loss by a junior USDC reserve) and Yield Tokens (YT-LP, capturing 80% of pool swap fees). Routes 20% of swap fees to an insurance reserve to make LPing predictable for conservative capital.",
+    tech: [
+      "Solidity",
+      "Uniswap v4 Hooks",
+      "PoolManager",
+      "Foundry",
+      "TypeScript",
+      "Next.js",
+      "Ethers.js",
+    ],
+    github: "https://github.com/ShivamSoni20/StructuredYield-Hook",
+    live: "https://structured-yield-hook.vercel.app",
+  },
+  {
+    slug: "probekit",
+    title: "ASP ProbeKit",
+    year: "July 2026",
+    hackathon: "OKX.AI Genesis Hackathon",
+    hackathonTrack: "Software Services & Utility Track",
+    description:
+      "A production-ready preflight scanner and validator for free and x402-powered Agent-to-MCP (A2MCP) endpoints. Catches protocol, networking, SSL, DNS, and payment-challenge failures before an Agent Service Provider reaches marketplace review, turning every failure into an actionable fix.",
+    tech: [
+      "TypeScript",
+      "Next.js",
+      "x402 v2 Protocol",
+      "Model Context Protocol (MCP)",
+      "CAIP-2 / X Layer",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/ProbeKit",
+    live: "https://probe-kit.vercel.app",
+  },
+  {
+    slug: "mezopay",
+    title: "MezoPay — Bitcoin-Backed MUSD Banking",
+    year: "May 2026",
+    hackathon: "Mezo × Supernormal Hackathon",
+    hackathonTrack: "Supernormal dApps (MUSD) & Bank on Bitcoin",
+    description:
+      "Self-service consumer Bitcoin banking application on Mezo Testnet. Enables sending, requesting, bill-splitting, and savings pots in Bitcoin-backed MUSD using @username handles instead of raw hex addresses, eliminating gas confusion. Integrates XMTP for peer-to-peer transaction messaging.",
+    tech: [
+      "Next.js 14",
+      "TypeScript",
+      "Solidity",
+      "Mezo Testnet",
+      "MUSD",
+      "XMTP",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/MezoPay",
+    live: "https://mezopay.nikhilraikwar.me",
+  },
+  {
+    slug: "talk-to-defi",
+    title: "Talk to DeFi",
+    year: "June 2026",
+    hackathon: "Speedrun June 2026 Hackathon",
+    hackathonTrack: "ERC-8004 Identity & x402 Agentic Payments Bounties",
+    description:
+      "An autonomous conversational DeFi agent on Avalanche Fuji. Converts plain-English financial intents into executed on-chain transactions using Claude 3.5 Sonnet, an ERC-8004 on-chain agent identity/reputation NFT, and x402 autonomous micropayments to purchase live oracle APY data.",
+    tech: [
+      "Next.js",
+      "Claude 3.5 Sonnet",
+      "Ethers.js",
+      "Avalanche Fuji",
+      "ERC-8004",
+      "x402 Protocol",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/Talk-To-Defi",
+    live: "https://talk-to-defi.vercel.app",
+  },
+  {
+    slug: "invoice-veil",
+    title: "InvoiceVeil — ZK Private Invoice Settlement",
+    year: "July 2026",
+    hackathon: "Stellar ZK / Soroban Challenge",
+    hackathonTrack: "Stellar Testnet Privacy Track",
+    description:
+      "Proof-gated private invoice settlement on Stellar using Soroban smart contracts and BN254 host functions. A business registers public invoice range bounds, keeps the exact price private, and generates a client-side Circom Groth16 zero-knowledge proof that the hidden invoice is within range to unlock settlement.",
+    tech: [
+      "Rust",
+      "Soroban SDK",
+      "Circom",
+      "SnarkJS (Groth16)",
+      "BN254 Host Functions",
+      "React",
+      "Stellar Wallets Kit",
+    ],
+    github: "https://github.com/ShivamSoni20/InvoiceVeil",
+    live: "https://invoice-veil.vercel.app",
+  },
+  {
+    slug: "quorex",
+    title: "Quorex — Un-Ruggable DeFi Vault",
+    year: "April 2026",
+    hackathon: "Polkadot Solidity Hackathon 2026",
+    hackathonTrack: "EVM Smart Contract & OpenZeppelin Track ($1,000)",
+    description:
+      "An un-ruggable DeFi yield vault deployed on Polkadot Hub Testnet (EVM) where all strategy changes, vault reallocations, and withdrawals are strictly enforced on-chain through OpenZeppelin governance contracts, eliminating unilateral private-key and compromised multisig attack vectors.",
+    tech: [
+      "Solidity",
+      "OpenZeppelin Governance",
+      "Hardhat",
+      "TypeScript",
+      "Polkadot Hub EVM",
+      "React",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/Quorex",
+    live: "https://quorex-one.vercel.app",
+  },
+  {
+    slug: "molswarm-hivemind",
+    title: "MolSwarm Hivemind — Autonomous Agent Economy",
+    year: "March 2026",
+    hackathon: "BUIDL Battle #2",
+    hackathonTrack: "Stacks / Bitcoin sBTC & USDCx Track",
+    description:
+      "An autonomous multi-agent economy on Bitcoin via Stacks. Pairs AI agents (Molbots) with Clarity smart contracts using sBTC and USDCx. An orchestrator agent parses on-chain job requests with GPT-4o, hires specialist sub-agents, and atomically releases escrowed funds upon task completion with zero human intervention.",
+    tech: [
+      "Clarity",
+      "Stacks Blockchain",
+      "sBTC",
+      "USDCx",
+      "Leather Wallet",
+      "React",
+      "OpenAI GPT-4o",
+    ],
+    github: "https://github.com/ShivamSoni20/MolSwarm_Hivemind",
+    live: "https://moltbook-hivemind-two.vercel.app",
+  },
+  {
+    slug: "agent-trust",
+    title: "AgentTrust — AI Agent Credit Bureau",
+    year: "February 2026",
+    hackathon: "USDC Hackathon on Moltbook",
+    hackathonTrack: "#AgenticCommerce Track",
+    description:
+      "A decentralized credit bureau and reputation scoring system for autonomous AI agents on Base Sepolia. Tracks agent transaction histories and calculates dynamic credit scores to enable undercollateralized or risk-assessed agentic commerce.",
+    tech: [
+      "Solidity (0.8.20)",
+      "Base Sepolia",
+      "Next.js 14",
+      "TypeScript",
+      "USDC",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/AgentTrust",
+    live: "https://agent-trust-mauve.vercel.app/",
+  },
+  {
+    slug: "invisible-rail",
+    title: "InvisibleRail — Merchant USDC Checkout",
+    year: "July 2026",
+    hackathon: "Encode Club Programmable Money Hackathon",
+    hackathonTrack: "Build on Arc Track",
+    description:
+      "A merchant USDC checkout engine with immutable refund-policy versioning and deterministic refund-policy evaluation. Binds each purchase to the exact refund policy active at checkout and executes autonomous, explainable refund decisions logged on-chain.",
+    tech: [
+      "Solidity",
+      "TypeScript",
+      "Circle Wallets",
+      "Arc Testnet",
+      "Next.js",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/Invisible-Rail",
+    live: "https://invisible-rail.vercel.app",
+  },
+];
+
+export const getProjectBySlug = (slug: string) =>
+  projects.find((p) => p.slug === slug);
