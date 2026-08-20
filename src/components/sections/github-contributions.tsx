@@ -22,14 +22,17 @@ const GithubContributions = () => {
         </h2>
       </div>
 
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:p-6">
-        <div className="w-full overflow-x-auto pb-2">
-          <div className="min-w-[600px] flex justify-center py-2">
+      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:p-5">
+        <div className="w-full overflow-x-auto overflow-y-hidden">
+          <div className="flex justify-center min-w-max py-2">
             <GitHubCalendar 
               username="ShivamSoni20" 
               year={selectedYear}
               theme={customTheme}
               colorScheme="light"
+              blockSize={10.5}
+              blockMargin={2.5}
+              fontSize={12}
               throwOnError={false}
               errorMessage="unable to load github contributions for the selected period."
               labels={{
@@ -39,7 +42,7 @@ const GithubContributions = () => {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
           <button
             onClick={() => setSelectedYear(undefined)}
             className={cn(
