@@ -53,6 +53,7 @@
         "@tsparticles/react": "^3.0.0",
         "@tsparticles/slim": "^3.8.1",
         "@typescript-eslint/eslint-plugin": "^8.46.1",
+        "@vercel/analytics": "^2.0.1",
         "atmn": "^0.0.24",
         "autumn-js": "^0.1.34",
         "bcrypt": "^6.0.0",

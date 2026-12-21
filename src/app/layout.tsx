@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Shivam Soni — AI Engineer",
@@ -41,6 +42,7 @@ export default function RootLayout({
         />
           {children}
           <VisualEditsMessenger />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
