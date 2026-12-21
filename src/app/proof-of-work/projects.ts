@@ -15,6 +15,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "recover",
+    title: "Recover",
+    year: "August 2026",
+    description:
+      "A payment recovery agent that verifies signed Razorpay webhooks and uses PostgreSQL to prevent duplicate runs. A human approves payment actions. The AI model never decides whether money moves.",
+    tech: ["TypeScript", "Razorpay webhooks", "PostgreSQL"],
+    github: "https://github.com/ShivamSoni20/Recover",
+  },
+  {
+    slug: "biz-coach",
+    title: "Biz Coach",
+    year: "May 2026",
+    description:
+      "Five questions turn a founder's answers into operating procedures and judgment rules. Teams can read the resulting Markdown files through a read-only link, and AI agents can access them through a JSON API.",
+    tech: ["TypeScript", "Markdown", "JSON API"],
+    github: "https://github.com/ShivamSoni20/Biz-Coach",
+    live: "https://bizz-coach.vercel.app",
+  },
+  {
     slug: "ambiguity-compiler",
     title: "Ambiguity Compiler",
     year: "July 2026",
@@ -35,6 +54,26 @@ export const projects: Project[] = [
     live: "https://ambiguity-compiler.vercel.app",
   },
   {
+    slug: "preflight",
+    title: "Preflight",
+    year: "July 2026",
+    hackathon: "OKX.AI Genesis Hackathon",
+    hackathonTrack: "Software Services & Utility Track",
+    description:
+      "A production-ready preflight scanner and validator for free and x402-powered Agent-to-MCP (A2MCP) endpoints. Catches protocol, networking, SSL, DNS, and payment-challenge failures before an Agent Service Provider reaches marketplace review, turning every failure into an actionable fix.",
+    tech: [
+      "TypeScript",
+      "Next.js",
+      "LangGraph",
+      "x402 v2 Protocol",
+      "Model Context Protocol (MCP)",
+      "CAIP-2 / X Layer",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/ShivamSoni20/PreFlight",
+    live: "https://preflight-flax.vercel.app",
+  },
+  {
     slug: "structured-yield-hook",
     title: "StructuredYield — Uniswap v4 Hook",
     year: "June 2026",
@@ -53,25 +92,6 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/ShivamSoni20/StructuredYield-Hook",
     live: "https://structured-yield-hook.vercel.app",
-  },
-  {
-    slug: "preflight",
-    title: "Preflight",
-    year: "July 2026",
-    hackathon: "OKX.AI Genesis Hackathon",
-    hackathonTrack: "Software Services & Utility Track",
-    description:
-      "A production-ready preflight scanner and validator for free and x402-powered Agent-to-MCP (A2MCP) endpoints. Catches protocol, networking, SSL, DNS, and payment-challenge failures before an Agent Service Provider reaches marketplace review, turning every failure into an actionable fix.",
-    tech: [
-      "TypeScript",
-      "Next.js",
-      "x402 v2 Protocol",
-      "Model Context Protocol (MCP)",
-      "CAIP-2 / X Layer",
-      "Tailwind CSS",
-    ],
-    github: "https://github.com/ShivamSoni20/PreFlight",
-    live: "https://preflight-flax.vercel.app",
   },
   {
     slug: "mezopay",

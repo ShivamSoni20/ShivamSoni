@@ -1,5 +1,6 @@
 import React from 'react';
 import HeaderNavigation from '@/components/sections/header-navigation';
+import Contributions from '@/components/sections/contributions';
 import Footer from '@/components/sections/footer';
 import { ExternalLink, Github } from 'lucide-react';
 import Link from 'next/link';
@@ -18,14 +19,16 @@ export default function ProofOfWorkPage() {
                 proof-of-work
               </h1>
               <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-                a curated collection of top projects, developer tools, and smart contracts built across global hackathons and incubators.
+                my pinned github projects, open source contributions, and builds from hackathons and incubators.
               </p>
             </div>
 
-            <div className="space-y-12">
-              {projects.map((project, index) => (
+            <Contributions />
+
+            <div className="mt-12 space-y-12">
+              {projects.map((project) => (
                 <article 
-                  key={index}
+                  key={project.slug}
                   className="group rounded-lg border border-zinc-200 bg-white p-6 transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
                 >
                   <Link href={`/proof-of-work/${project.slug}`} className="block">
