@@ -55,8 +55,8 @@ export const projects: Project[] = [
     live: "https://structured-yield-hook.vercel.app",
   },
   {
-    slug: "probekit",
-    title: "ASP ProbeKit",
+    slug: "preflight",
+    title: "Preflight",
     year: "July 2026",
     hackathon: "OKX.AI Genesis Hackathon",
     hackathonTrack: "Software Services & Utility Track",
@@ -70,8 +70,8 @@ export const projects: Project[] = [
       "CAIP-2 / X Layer",
       "Tailwind CSS",
     ],
-    github: "https://github.com/ShivamSoni20/ProbeKit",
-    live: "https://probe-kit.vercel.app",
+    github: "https://github.com/ShivamSoni20/PreFlight",
+    live: "https://preflight-flax.vercel.app",
   },
   {
     slug: "mezopay",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     hackathon: "Mezo × Supernormal Hackathon",
     hackathonTrack: "Supernormal dApps (MUSD) & Bank on Bitcoin",
     description:
-      "Self-service consumer Bitcoin banking application on Mezo Testnet. Enables sending, requesting, bill-splitting, and savings pots in Bitcoin-backed MUSD using @username handles instead of raw hex addresses, eliminating gas confusion. Integrates XMTP for peer-to-peer transaction messaging.",
+      "Team project for self-service consumer Bitcoin banking on Mezo Testnet. Enables sending, requesting, bill-splitting, and savings pots in Bitcoin-backed MUSD using @username handles instead of raw hex addresses, eliminating gas confusion. Integrates XMTP for peer-to-peer transaction messaging.",
     tech: [
       "Next.js 14",
       "TypeScript",

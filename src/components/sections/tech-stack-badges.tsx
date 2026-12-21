@@ -18,6 +18,11 @@ const skillCategories = [
       "fastapi",
       "openai",
       "langchain",
+      "langgraph",
+      "mcp (model context protocol)",
+      "openai agents sdk",
+      "evals",
+      "razorpay webhooks",
       "hugging face",
     ],
   },
@@ -44,7 +49,7 @@ const skillCategories = [
   },
   {
     category: "tools & ai",
-    skills: ["cursor", "claude", "chatgpt", "codex", "postman"],
+    skills: ["cursor", "claude", "chatgpt", "codex", "postman", "n8n"],
   },
 ];
 

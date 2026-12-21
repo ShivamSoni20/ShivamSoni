@@ -6,9 +6,9 @@ import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Shivam Soni — AI-First & Web3 Software Engineer",
+  title: "Shivam Soni — AI Engineer",
   description:
-    "Portfolio of Shivam Soni, an AI-first & Web3 Software Engineer based in Sagar, India. Building developer tools, AI agents, MCP systems, and smart contracts.",
+    "Shivam Soni is an AI engineer based in Indore, India, building autonomous agents, MCP systems, and production AI workflows with experience in Web3.",
   icons: {
     icon: "/favicon.ico",
   },

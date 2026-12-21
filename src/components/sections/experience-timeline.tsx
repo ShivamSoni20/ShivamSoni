@@ -24,7 +24,7 @@ const ExperienceTimeline = () => {
             atrium academy & uniswap foundation
           </p>
           <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-            selected for the intensive uniswap v4 hook incubator. built custom amm hooks, tranche-based liquidity models (structuredyield), and yield-protected pool primitives mitigating impermanent loss.
+            completed the intensive uniswap v4 hook incubator. built custom amm hooks, tranche-based liquidity models (structuredyield), and yield-protected pool primitives mitigating impermanent loss.
           </p>
         </div>
 
