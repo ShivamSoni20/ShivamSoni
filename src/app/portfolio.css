@@ -102,7 +102,15 @@
 .reading { overflow-wrap: anywhere; }
 .identity > div:last-child, .tags span, .pulls li a { min-width: 0; }
 .tags span { max-width: 100%; }
-.tags svg { flex: none; }
+.tags svg, .brand-mark { flex: none; }
+.brand-mark { width: 15px; height: 15px; background: currentColor; }
+.brand-mark.cursor { mask: url('/marks/cursor.svg') center/contain no-repeat; }
+.brand-mark.codex { mask: url('/marks/codex.svg') center/contain no-repeat; color: #508afa; }
+.brand-mark.langgraph { mask: url('/marks/langgraph.svg') center/contain no-repeat; color: #27958a; }
+.brand-mark.mcp { mask: url('/marks/mcp.svg') center/contain no-repeat; }
+.brand-mark.somnia { background: url('/marks/somnia.svg') center/contain no-repeat; }
+.brand-mark.thegraph { background: url('/marks/thegraph.png') center/contain no-repeat; }
+.brand-mark.base { background: #0000ff; border-radius: 2px; }
 .destinations { flex-wrap: wrap; }
 @media(max-width: 1100px) {
   .sheet { grid-template-columns: 222px minmax(0,1fr) 152px; }
