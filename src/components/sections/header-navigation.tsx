@@ -1,49 +1,73 @@
 "use client";
 
 import Link from "next/link";
-import React from "react";
-import { 
-  ThemeToggleButton1, 
-  ThemeToggleButton2, 
-  ThemeToggleButton3, 
-  ThemeToggleButton4, 
-  ThemeToggleButton5 
-} from "@/components/ui/theme-toggles";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, Moon, Sun, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { createSymbioteTransition } from "@/lib/symbiote-transition.mjs";
 
-const HeaderNavigation = () => {
+const sections = ["Home", "Experience", "Certifications", "Projects", "Open source", "Skills", "Contact"];
+const anchor = (name: string) => name.toLowerCase().replace(" ", "-");
+
+function ThemeSwitch() {
+  const { setTheme } = useTheme();
+  const setter = useRef(setTheme);
+  useEffect(() => { setter.current = setTheme; }, [setTheme]);
+  const effect = useRef<ReturnType<typeof createSymbioteTransition> | null>(null);
+  useEffect(() => {
+    const fx = createSymbioteTransition({ setTheme: (theme: string) => setter.current(theme), duration: 1050 });
+    effect.current = fx;
+    return () => { fx.destroy(); effect.current = null; };
+  }, []);
   return (
-    <nav className="mb-4 py-5 border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 transition-colors md:mb-12 lg:mb-12">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:gap-0">
-        <div className="flex items-center">
-          <Link
-            href="/"
-            className="flex items-center justify-center gap-2 text-2xl font-semibold lowercase tracking-tight text-black transition-colors hover:text-zinc-700 dark:text-white dark:hover:text-zinc-300 sm:text-3xl"
-          >
-            shivam soni
-          </Link>
-        </div>
-        <div className="flex flex-row items-center gap-4">
-          <Link
-            href="https://github.com/ShivamSoni20"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative flex items-center text-sm lowercase text-black transition-all hover:text-zinc-700 dark:text-white dark:hover:text-zinc-300 sm:text-base"
-          >
-            github
-          </Link>
-          <Link
-            href="/proof-of-work"
-            className="relative flex items-center text-sm lowercase text-black transition-all hover:text-zinc-700 dark:text-white dark:hover:text-zinc-300 sm:text-base"
-          >
-            proof-of-work
-          </Link>
-                    <div className="flex items-center gap-2">
-            <ThemeToggleButton1 className="size-8 sm:size-5" />
-          </div>
+    <button className="switch" aria-label="Toggle light and dark mode"
+      onClick={event => effect.current?.toggle(event.currentTarget)}>
+      <Sun size={17} /><Moon size={16} />
+    </button>
+  );
+}
+
+export default function HeaderNavigation() {
+  const path = usePathname();
+  const [active, setActive] = useState("home");
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour:"2-digit", minute:"2-digit"});
+    const tick = () => setTime(clock.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 10000);
+    function track() {
+      const current = sections.map(anchor).filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 145);
+      setActive(window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3 ? "contact" : current.at(-1) ?? "home");
+    }
+    track();
+    window.addEventListener("scroll", track, {passive:true});
+    return () => { clearInterval(timer); window.removeEventListener("scroll", track); };
+  }, [path]);
+  return <>
+    <aside className="rail">
+      <Link className="monogram" href="/" aria-label="Shivam Soni home">SS</Link>
+      <nav aria-label="Portfolio">
+        {sections.map(name => <Link key={name} href={"/#" + anchor(name)}
+          aria-current={path === "/" && active === anchor(name) ? "location" : undefined}>{name}</Link>)}
+        <Link href="/proof-of-work/" aria-current={path !== "/" ? "page" : undefined}>Proof of work <ArrowUpRight size={14}/></Link>
+      </nav>
+      <div className="reach">
+        <span>Get in touch</span>
+        <a href="mailto:shivamsoni01118@gmail.com"><Mail size={14}/>shivamsoni01118@gmail.com</a>
+        <div>
+          <a href="https://github.com/ShivamSoni20"><FaGithub/>GitHub</a>
+          <a href="https://www.linkedin.com/in/shivamsoni28/"><FaLinkedin color="#1674b8"/>LinkedIn</a>
+          <a href="https://x.com/shivam_soni18" aria-label="X"><FaXTwitter/></a>
         </div>
       </div>
-    </nav>
-  );
-};
-
-export default HeaderNavigation;
+    </aside>
+    <aside className="utility">
+      <ThemeSwitch/>
+      <div><MapPin size={14}/> Indore, India</div>
+      <time>{time} IST</time>
+    </aside>
+  </>;
+}

@@ -1,81 +1,42 @@
-import React from 'react';
+import { ChevronDown, CodeXml, Layers, Workflow } from "lucide-react";
+import { Tags } from "./tech-stack-badges";
 
-const ExperienceTimeline = () => {
-  return (
-    <section className="mt-12 sm:mt-16">
-      <div className="mb-8 h-px w-full bg-zinc-300 dark:bg-zinc-800" />
-      <h2 className="mb-8 text-xl font-bold lowercase text-zinc-900 dark:text-white sm:text-2xl">
-        experiences:
-      </h2>
+const roles = [
+  {
+    org: "Independent & Open Source", title: "Full Stack & AI Engineer",
+    dates: "2024 – Present", icon: CodeXml, color: "#3775dc",
+    description: "Building developer tools, AI agents, and on-chain protocol integrations across global hackathons, including OpenAI, OKX, Mezo, Stellar, and Polkadot. I ship and maintain these projects on ",
+    tech: ["TypeScript", "Python", "LangGraph", "Next.js", "Solidity"]
+  },
+  {
+    org: "Atrium Academy & Uniswap Foundation", title: "Uniswap Hook Incubator (UHI9)",
+    dates: "2026", icon: Layers, color: "#e34891",
+    description: "Completed the intensive Uniswap v4 hook incubator. Built custom AMM hooks, tranche-based liquidity models for StructuredYield, and yield-protected pool primitives to mitigate impermanent loss.",
+    tech: ["Solidity", "Uniswap v4", "Foundry"]
+  },
+  {
+    org: "Fiveral Ventures LLP", title: "AI Automation Associate",
+    dates: "Oct 2025 – Jan 2026", icon: Workflow, color: "#12956c",
+    description: "Built production AI automation workflows integrating LLM APIs, Python, and third-party systems. Designed reliable event-driven workflows using APIs, webhooks, and automation platforms.",
+    tech: ["Python", "LLM APIs", "Webhooks"]
+  }
+];
 
-      <div className="space-y-10 sm:space-y-12">
-        {/* Experience 1 */}
-        <div className="group">
-          <div className="mb-2 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-0">
-            <h3 className="flex items-center text-base font-semibold lowercase text-zinc-900 dark:text-white sm:text-lg">
-              uniswap hook incubator (uhi9)
-              <span className="ml-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />
-            </h3>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">
-              2026
-            </span>
-          </div>
-          <p className="mb-1 text-sm italic text-zinc-600 dark:text-zinc-400 sm:text-base">
-            atrium academy & uniswap foundation
-          </p>
-          <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-            completed the intensive uniswap v4 hook incubator. built custom amm hooks, tranche-based liquidity models (structuredyield), and yield-protected pool primitives mitigating impermanent loss.
-          </p>
+export default function ExperienceTimeline() {
+  return <section>
+    <h2>Experience</h2>
+    {roles.map(({org,title,dates,description,tech,icon: Icon,color},index) =>
+      <details key={org} open={index===0}>
+        <summary>
+          <Icon color={color} size={20}/>
+          <div><strong>{org}</strong><small>{title}</small></div>
+          <time>{dates}</time><ChevronDown size={16}/>
+        </summary>
+        <div className="role">
+          <p>{description}{index===0 && <><a href="https://github.com/ShivamSoni20">GitHub</a>.</>}</p>
+          <Tags items={tech}/>
         </div>
-
-        {/* Experience 2 */}
-        <div className="group">
-          <div className="mb-2 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-0">
-            <h3 className="flex items-center text-base font-semibold lowercase text-zinc-900 dark:text-white sm:text-lg">
-              ai automation associate
-              <span className="ml-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />
-            </h3>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">
-              oct 2025 – jan 2026
-            </span>
-          </div>
-          <p className="mb-1 text-sm italic text-zinc-600 dark:text-zinc-400 sm:text-base">
-            fiveral ventures llp
-          </p>
-          <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-            built ai-powered automation workflows integrating llm apis, python, and third-party systems. designed event-driven workflows using apis, webhooks, and automation platforms with high operational reliability.
-          </p>
-        </div>
-
-        {/* Experience 3 */}
-        <div className="group">
-          <div className="mb-2 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-0">
-            <h3 className="flex items-center text-base font-semibold lowercase text-zinc-900 dark:text-white sm:text-lg">
-              independent full stack & ai engineer
-            </h3>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">
-              2024 – present
-            </span>
-          </div>
-          <p className="mb-1 text-sm italic text-zinc-600 dark:text-zinc-400 sm:text-base">
-            open source developer & hackathon builder
-          </p>
-          <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-            building developer tools, ai agents, and on-chain protocol integrations across global hackathons (openai, okx, mezo, stellar, polkadot). actively shipping and maintaining projects on{' '}
-            <a
-              href="https://github.com/ShivamSoni20"
-              className="font-medium text-black underline decoration-zinc-200 decoration-4 transition-colors hover:text-zinc-700 dark:text-white dark:decoration-zinc-700 dark:hover:text-zinc-300"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github
-            </a>
-            .
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default ExperienceTimeline;
+      </details>
+    )}
+  </section>;
+}

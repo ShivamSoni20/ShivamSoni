@@ -1,6 +1,4 @@
 import React from 'react';
-import HeaderNavigation from '@/components/sections/header-navigation';
-import Footer from '@/components/sections/footer';
 import Link from 'next/link';
 import { ExternalLink, Github, ArrowLeft } from 'lucide-react';
 import { getProjectBySlug, projects } from '../projects';
@@ -16,26 +14,23 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-white transition-colors dark:bg-zinc-950">
-        <div className="mx-auto max-w-[680px] px-4 sm:px-6 md:px-12">
-          <HeaderNavigation />
-          <main className="mt-8 sm:mt-12">
+      <div className="archive">
+        <div className="archive-inner">
+          <main className="archive-main">
             <p className="text-sm text-zinc-600 dark:text-zinc-400">project not found.</p>
             <Link href="/proof-of-work" className="mt-6 inline-flex items-center gap-2 text-sm text-zinc-900 underline dark:text-white">
               <ArrowLeft className="h-4 w-4" /> back to proof-of-work
             </Link>
           </main>
-          <Footer />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white transition-colors dark:bg-zinc-950">
-      <div className="mx-auto max-w-[680px] px-4 sm:px-6 md:px-12">
-        <HeaderNavigation />
-        <main className="mt-8 sm:mt-12">
+    <div className="archive">
+      <div className="archive-inner">
+        <main className="archive-main">
           <Link href="/proof-of-work" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-900 underline decoration-zinc-200 decoration-4 hover:text-zinc-700 dark:text-white dark:decoration-zinc-700 dark:hover:text-zinc-300">
             <ArrowLeft className="h-4 w-4" /> back to proof-of-work
           </Link>
@@ -130,7 +125,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
         </main>
 
-        <Footer />
       </div>
     </div>
   );

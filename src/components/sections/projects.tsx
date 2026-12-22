@@ -1,3 +1,8 @@
+import Link from "next/link";
+import { Globe, Github, ArrowUpRight } from "lucide-react";
+import { projects as archive } from "@/app/proof-of-work/projects";
+import { Tags } from "./tech-stack-badges";
+
 const projects = [
   {
     name: "biz coach",
@@ -23,37 +28,32 @@ const projects = [
   }
 ];
 
-const external = {
-  className: "font-medium text-black underline decoration-zinc-200 decoration-4 transition-colors hover:text-zinc-700 dark:text-white dark:decoration-zinc-700 dark:hover:text-zinc-300",
-  target: "_blank",
-  rel: "noopener noreferrer",
-};
+const groups = [
+  { title: "Applied AI & developer tools", slugs: ["recover","biz-coach","ambiguity-compiler","preflight"] },
+  { title: "AI × Web3", slugs: ["talk-to-defi","molswarm-hivemind","agent-trust"] },
+  { title: "Web3 & protocols", slugs: ["structured-yield-hook","mezopay","invoice-veil","quorex","invisible-rail"] }
+];
 
 export default function Projects() {
-  return (
-    <section className="mt-12 sm:mt-16">
-      <div className="mb-8 h-px w-full bg-zinc-300 dark:bg-zinc-800" />
-      <h2 className="mb-8 text-xl font-bold lowercase text-zinc-900 dark:text-white sm:text-2xl">
-        projects:
-      </h2>
-      <div className="space-y-10 sm:space-y-12">
-        {projects.map(({ name, live, code, description }) => (
-          <article key={code}>
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-base font-semibold sm:text-lg">
-                <a href={live ?? code} {...external}>{name}</a>
-              </h3>
-              <div className="flex gap-4 text-sm">
-                {live && <a href={live} aria-label={name + ' live'} {...external}>live</a>}
-                <a href={code} aria-label={name + ' code'} {...external}>code</a>
-              </div>
-            </div>
-            <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-              {description}
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+  return <section>
+    <h2>Projects</h2>
+    {groups.map(({title,slugs})=><div key={title}>
+      <h3 className="category">{title}</h3>
+      {slugs.map(slug=>{
+        const project = archive.find(p=>p.slug===slug)!;
+        const featured = projects.find(p=>p.code===project.github);
+        const live = featured ? featured.live : project.live;
+        return <article key={slug}>
+          <h4><Link href={"/proof-of-work/"+slug+"/"}>{project.title} <ArrowUpRight size={15}/></Link></h4>
+          <p>{featured?.description ?? project.description}</p>
+          <Tags items={project.tech}/>
+          <div className="destinations">
+            {live && live!=="#" && <a href={live} target="_blank" rel="noopener noreferrer"><Globe size={14}/>Live demo</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><Github size={14}/>Source code</a>}
+          </div>
+        </article>;
+      })}
+    </div>)}
+    <Link href="/proof-of-work/">View all proof of work ↗</Link>
+  </section>;
 }

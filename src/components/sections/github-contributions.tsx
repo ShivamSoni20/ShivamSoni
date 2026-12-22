@@ -17,8 +17,8 @@ const GithubContributions = () => {
   return (
     <div className="lowercase w-full">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-bold lowercase text-zinc-900 dark:text-white sm:text-2xl">
-          github contributions:
+        <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
+          GitHub contributions
         </h2>
       </div>
 

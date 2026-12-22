@@ -47,8 +47,8 @@ const CertificationsSection = () => {
       <div className="mb-8 h-px w-full bg-zinc-300 dark:bg-zinc-800" />
       
       <div className="mb-8 flex items-center justify-between">
-        <h2 className="text-xl font-bold lowercase text-zinc-900 dark:text-white sm:text-2xl">
-          certifications & programs:
+        <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
+          Certifications & programs
         </h2>
       </div>
 
@@ -59,7 +59,7 @@ const CertificationsSection = () => {
           return (
             <div
               key={cert.id}
-              className="rounded-lg border border-zinc-200 bg-white p-5 transition-all dark:border-zinc-800 dark:bg-zinc-900 sm:p-6"
+              className="certificate"
             >
               <div
                 onClick={() => toggleCert(cert.id)}

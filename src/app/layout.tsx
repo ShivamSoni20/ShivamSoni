@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./portfolio.css";
+import HeaderNavigation from "@/components/sections/header-navigation";
+import Footer from "@/components/sections/footer";
 import { ThemeProvider } from "next-themes";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
@@ -10,9 +13,6 @@ export const metadata: Metadata = {
   title: "Shivam Soni — AI Engineer",
   description:
     "Shivam Soni is an AI engineer based in Indore, India, building autonomous agents, MCP systems, and production AI workflows with experience in Web3.",
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({
@@ -40,7 +40,12 @@ export default function RootLayout({
           data-debug="true"
           data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
         />
-          {children}
+          <div id="home" data-symbiote-root="" className="folio">
+            <div className="sheet">
+              <HeaderNavigation />
+              <div className="reading">{children}<Footer /></div>
+            </div>
+          </div>
           <VisualEditsMessenger />
           <Analytics />
         </ThemeProvider>

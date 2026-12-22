@@ -1,7 +1,5 @@
 import React from 'react';
-import HeaderNavigation from '@/components/sections/header-navigation';
 import Contributions from '@/components/sections/contributions';
-import Footer from '@/components/sections/footer';
 import { ExternalLink, Github } from 'lucide-react';
 import Link from 'next/link';
 import { projects } from './projects';
@@ -9,11 +7,10 @@ import { projects } from './projects';
 export default function ProofOfWorkPage() {
   return (
     <>
-      <div className="min-h-screen bg-white transition-colors dark:bg-zinc-950">
-        <div className="mx-auto max-w-[680px] px-4 sm:px-6 md:px-12">
-          <HeaderNavigation />
+      <div className="archive">
+        <div className="archive-inner">
           
-          <main className="mt-8 sm:mt-12">
+          <main className="archive-main">
             <div className="mb-12">
               <h1 className="mb-4 text-3xl font-bold lowercase text-zinc-900 dark:text-white sm:text-4xl">
                 proof-of-work
@@ -97,7 +94,6 @@ export default function ProofOfWorkPage() {
             <div className="mt-12 h-px w-full bg-zinc-300 dark:bg-zinc-800" />
           </main>
           
-          <Footer />
         </div>
       </div>
     </>
