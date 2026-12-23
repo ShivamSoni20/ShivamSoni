@@ -1,3 +1,4 @@
+import { home, name } from "@/lib/portfolio";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./portfolio.css";
@@ -10,9 +11,10 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Shivam Soni — AI Engineer",
-  description:
-    "Shivam Soni is an AI engineer based in Indore, India, building autonomous agents, MCP systems, and production AI workflows with experience in Web3.",
+  metadataBase: new URL(home),
+  authors: [{ name, url: home }],
+  creator: name,
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export default function RootLayout({

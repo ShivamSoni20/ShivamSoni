@@ -4,6 +4,7 @@ export type Project = {
   year: string;
   hackathon?: string;
   hackathonTrack?: string;
+  summary: string;
   description: string;
   tech: string[];
   github?: string;
@@ -16,6 +17,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "recover",
+    summary: "Recover verifies Razorpay webhooks and prevents duplicate payment recovery runs with PostgreSQL. A human approves every payment action.",
     title: "Recover",
     year: "August 2026",
     description:
@@ -25,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biz-coach",
+    summary: "Biz Coach turns five founder answers into operating procedures and decision rules that teams can read and AI agents can access through a JSON API.",
     title: "Biz Coach",
     year: "May 2026",
     description:
@@ -35,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ambiguity-compiler",
+    summary: "Ambiguity Compiler is an MCP server that finds competing interpretations of software requirements and generates tests before a developer approves one.",
     title: "Ambiguity Compiler",
     year: "July 2026",
     hackathon: "OpenAI Build Week",
@@ -55,6 +59,7 @@ export const projects: Project[] = [
   },
   {
     slug: "preflight",
+    summary: "Preflight uses LangGraph to check agent endpoints for network, MCP and x402 payment failures. Each check includes evidence and suggested fixes.",
     title: "Preflight",
     year: "July 2026",
     hackathon: "OKX.AI Genesis Hackathon",
@@ -75,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     slug: "structured-yield-hook",
+    summary: "StructuredYield is a Uniswap v4 hook that separates principal and fee income for liquidity providers and reserves swap fees to cover impermanent loss.",
     title: "StructuredYield — Uniswap v4 Hook",
     year: "June 2026",
     hackathon: "Atrium Academy — Uniswap Hook Incubator (UHI9)",
@@ -95,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mezopay",
+    summary: "MezoPay is a team project on Mezo Testnet for sending Bitcoin-backed MUSD, splitting bills and managing savings with usernames and XMTP messaging.",
     title: "MezoPay — Bitcoin-Backed MUSD Banking",
     year: "May 2026",
     hackathon: "Mezo × Supernormal Hackathon",
@@ -115,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "talk-to-defi",
+    summary: "Talk to DeFi turns natural language requests into transactions on Avalanche Fuji using Claude, an on-chain agent identity and x402 oracle payments.",
     title: "Talk to DeFi",
     year: "June 2026",
     hackathon: "Speedrun June 2026 Hackathon",
@@ -135,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     slug: "invoice-veil",
+    summary: "InvoiceVeil uses zero-knowledge proofs and Stellar Soroban contracts to verify an invoice falls within an agreed range without revealing its amount.",
     title: "InvoiceVeil — ZK Private Invoice Settlement",
     year: "July 2026",
     hackathon: "Stellar ZK / Soroban Challenge",
@@ -155,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     slug: "quorex",
+    summary: "Quorex is a DeFi vault on Polkadot Hub Testnet that uses OpenZeppelin governance to control withdrawals, strategy changes and fund allocations.",
     title: "Quorex — Un-Ruggable DeFi Vault",
     year: "April 2026",
     hackathon: "Polkadot Solidity Hackathon 2026",
@@ -175,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     slug: "molswarm-hivemind",
+    summary: "MolSwarm Hivemind coordinates specialist AI agents on Stacks and uses Clarity smart contracts to release escrow when jobs are complete.",
     title: "MolSwarm Hivemind — Autonomous Agent Economy",
     year: "March 2026",
     hackathon: "BUIDL Battle #2",
@@ -195,6 +206,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agent-trust",
+    summary: "AgentTrust uses transaction history on Base Sepolia to calculate reputation and credit scores for autonomous AI agents.",
     title: "AgentTrust — AI Agent Credit Bureau",
     year: "February 2026",
     hackathon: "USDC Hackathon on Moltbook",
@@ -214,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     slug: "invisible-rail",
+    summary: "InvisibleRail is a USDC checkout that records the refund policy for each purchase and applies those rules to later refund requests on Arc Testnet.",
     title: "InvisibleRail — Merchant USDC Checkout",
     year: "July 2026",
     hackathon: "Encode Club Programmable Money Hackathon",

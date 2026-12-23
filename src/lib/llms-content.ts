@@ -1,6 +1,19 @@
+import { projects } from "@/app/proof-of-work/projects";
+import { archive, bio, home, projectUrl } from "./portfolio";
+
+const directory = projects.map(project => {
+  const links = [
+    project.github && "[Source code](" + project.github + ")",
+    project.live && project.live !== "#" && "[Live demo](" + project.live + ")",
+  ].filter(Boolean);
+  return "- [" + project.title + "](" + projectUrl(project) + ") — " + project.summary + " " + links.join(" · ");
+}).join("\n");
+
 export const LLMS_TEXT_CONTENT = `# Shivam Soni
 
-> AI Engineer building autonomous AI agents, MCP systems, and production AI workflows with TypeScript, Python, LangGraph, and Next.js. Experienced in Web3.
+> ${bio}
+
+[Shivam Soni’s portfolio](${home}) is the personal website of Shivam Soni (GitHub @ShivamSoni20). [Projects and merged contributions](${archive}) include links to repositories, demos and pull requests.
 
 ## Overview
 - Name: Shivam Soni
@@ -32,18 +45,17 @@ export const LLMS_TEXT_CONTENT = `# Shivam Soni
 
 ## Projects
 
-- [Biz Coach](https://bizz-coach.vercel.app) · [code](https://github.com/ShivamSoni20/Biz-Coach) — turns a founder's answers into a company brain — sop's, judgment rules, and a live api their team and ai agents can use. answer 5 questions, get knowledge.md, processes.md and judgment.md plus a read-only share link and a json endpoint.
-- [Preflight](https://preflight-flax.vercel.app) · [code](https://github.com/ShivamSoni20/PreFlight) — test your agent service before the marketplace does. paste an endpoint url and preflight probes its network, protocol, and x402 payment behavior, then hands you a readiness score with evidence for every check and a fix for every failure.
-- [Recover](https://github.com/ShivamSoni20/Recover) — autonomous payment-recovery agent built on signed razorpay webhooks, postgresql state, and human approval. duplicate webhook events are handled with an atomic database claim so only one run can proceed, and payment authorisation stays separate from ai reasoning — the model never decides whether money moves.
-- [Ambiguity Compiler](https://github.com/ShivamSoni20/AmbiguityCompiler) — mcp server that turns vague requirements into validated behavioural contracts before implementation, with human approval.
+${directory}
 
-## Open Source Contributions
+## Selected merged contributions
+
+[Latest merged pull requests](${home}#open-source)
 
 - ARL Protocol — [checkpointed langgraph verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/565) — merged
 - ARL Protocol — [openai agents sdk verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/580) — merged
 - ARL Protocol — [n8n verified-job workflow, from seller screening to buyer notification](https://github.com/armanalabsai/arlcoin.io/pull/645) — merged
 
-## Full Repository Directory (50+ Projects)
+## Full Repository Directory
 - [GitHub Repositories](https://github.com/ShivamSoni20?tab=repositories): Complete list of open-source repositories and hackathon builds.
 
 ## Optional / Secondary Resources

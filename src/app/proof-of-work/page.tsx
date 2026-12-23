@@ -1,8 +1,12 @@
+import PortfolioSchema from "@/components/portfolio-schema";
+import { pageMetadata, archive, archiveDescription, expertise } from "@/lib/portfolio";
 import React from 'react';
 import Contributions from '@/components/sections/contributions';
 import { ExternalLink, Github } from 'lucide-react';
 import Link from 'next/link';
 import { projects } from './projects';
+
+export const metadata = pageMetadata(archive, "AI & Web3 Projects and Open Source | Shivam Soni", archiveDescription, expertise);
 
 export const revalidate = 300;
 
@@ -13,12 +17,13 @@ export default function ProofOfWorkPage() {
         <div className="archive-inner">
           
           <main className="archive-main">
+            <PortfolioSchema collection />
             <div className="mb-12">
               <h1 className="mb-4 text-3xl font-bold lowercase text-zinc-900 dark:text-white sm:text-4xl">
                 proof-of-work
               </h1>
               <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-                my pinned github projects, open source contributions, and builds from hackathons and incubators.
+                Explore my AI agents, developer tools, Web3 projects and merged open-source contributions. Each project links to its source code and, where available, a live demo.
               </p>
             </div>
 

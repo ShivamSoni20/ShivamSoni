@@ -12,7 +12,7 @@ export default function HeroIntro() {
         <p>AI Engineer &amp; Web3 Builder</p>
       </div>
     </div>
-    <p>I’m Shivam Soni, an AI engineer based in Indore, India. I build autonomous AI agents, MCP systems, and production AI workflows with TypeScript, Python, LangGraph, and Next.js.</p>
-    <p>My Web3 work includes building Uniswap v4 hooks. I completed Atrium Academy’s Uniswap Hook Incubator (UHI9).</p>
+    <p>I’m Shivam Soni, an AI engineer based in Indore, India. I build autonomous AI agents, Model Context Protocol (MCP) tools, and production AI workflows with TypeScript, Python, LangGraph, and Next.js.</p>
+    <p>I built Recover for payment recovery and Preflight for testing AI agent endpoints. My Web3 work includes Uniswap v4 hooks. I completed Atrium Academy’s Uniswap Hook Incubator (UHI9).</p>
   </header>;
 }

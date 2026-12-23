@@ -1,36 +1,37 @@
+import { notFound } from "next/navigation";
+import PortfolioSchema from "@/components/portfolio-schema";
+import { pageMetadata, projectUrl } from "@/lib/portfolio";
 import React from 'react';
 import Link from 'next/link';
 import { ExternalLink, Github, ArrowLeft } from 'lucide-react';
 import { getProjectBySlug, projects } from '../projects';
 import { HeroVideoDialog } from '@/components/ui/hero-video-dialog';
 
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props) {
+  const project = getProjectBySlug((await params).slug);
+  if (!project) notFound();
+  return pageMetadata(projectUrl(project), project.title + " | Shivam Soni", project.summary, [project.title, ...project.tech]);
+}
+
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
-    return (
-      <div className="archive">
-        <div className="archive-inner">
-          <main className="archive-main">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">project not found.</p>
-            <Link href="/proof-of-work" className="mt-6 inline-flex items-center gap-2 text-sm text-zinc-900 underline dark:text-white">
-              <ArrowLeft className="h-4 w-4" /> back to proof-of-work
-            </Link>
-          </main>
-        </div>
-      </div>
-    );
-  }
+  if (!project) notFound();
 
   return (
     <div className="archive">
       <div className="archive-inner">
         <main className="archive-main">
+          <PortfolioSchema project={project} />
           <Link href="/proof-of-work" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-900 underline decoration-zinc-200 decoration-4 hover:text-zinc-700 dark:text-white dark:decoration-zinc-700 dark:hover:text-zinc-300">
             <ArrowLeft className="h-4 w-4" /> back to proof-of-work
           </Link>
@@ -38,7 +39,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <h1 className="mb-2 text-3xl font-bold lowercase text-zinc-900 dark:text-white sm:text-4xl">
             {project.title}
           </h1>
-          <p className="mb-2 text-sm text-zinc-500 dark:text-zinc-400">{project.year}</p>
+          <p className="mb-2 text-sm text-zinc-500 dark:text-zinc-400">{project.year} · <Link href="/">Shivam Soni</Link>{project.slug === "mezopay" && " (team project)"}</p>
 
           {project.hackathon && (
             <div className="mb-6 inline-block rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 dark:border-amber-800/40 dark:bg-amber-950/30 dark:text-amber-300">
