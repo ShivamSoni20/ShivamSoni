@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { z } from "zod";
 
 const author = "ShivamSoni20";
-const query = `author:${author} is:pr is:public -user:${author}`;
+const query = `author:${author} is:pr is:merged is:public -user:${author}`;
 export const searchUrl = "https://github.com/search?type=pullrequests&q=" + encodeURIComponent(query);
 
 const result = z.object({
@@ -11,8 +11,6 @@ const result = z.object({
     html_url: z.string().regex(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+$/),
     title: z.string(),
     user: z.object({ login: z.string() }),
-    state: z.enum(["open", "closed"]),
-    draft: z.boolean().optional(),
     pull_request: z.object({ merged_at: z.string().nullable() }),
   })),
 });
@@ -21,7 +19,7 @@ export type Contribution = {
   url: string;
   repo: string;
   description: string;
-  status: "merged" | "draft" | "in review" | "closed";
+  status: "merged";
 };
 
 const arl = "armanalabsai/arlcoin.io";
@@ -37,6 +35,7 @@ export const fallback: Contribution[] = Object.entries(descriptions).reverse().m
 
 export function parseContributions(data: unknown): Contribution[] {
   return result.parse(data).items.flatMap<Contribution>(pr => {
+    if (!pr.pull_request.merged_at) return [];
     const [, , , owner, repo, , number] = pr.html_url.split("/");
     if (owner.toLowerCase() === author.toLowerCase() || pr.user.login.toLowerCase() !== author.toLowerCase()) return [];
     const name = owner + "/" + repo;
@@ -45,7 +44,7 @@ export function parseContributions(data: unknown): Contribution[] {
       repo: isArl ? "ARL Protocol" : name,
       url: pr.html_url,
       description: isArl ? descriptions[number] ?? pr.title : pr.title,
-      status: pr.pull_request.merged_at ? "merged" : pr.state === "closed" ? "closed" : pr.draft ? "draft" : "in review",
+      status: "merged",
     }];
   });
 }

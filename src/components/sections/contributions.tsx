@@ -6,6 +6,6 @@ export default async function Contributions() {
   return <section className="pulls">
     <h2>Open source</h2>
     <ContributionList initial={initial} />
-    <a href={searchUrl} target="_blank" rel="noopener noreferrer">All external PRs on GitHub ↗</a>
+    <a href={searchUrl} target="_blank" rel="noopener noreferrer">All merged external PRs on GitHub ↗</a>
   </section>;
 }
