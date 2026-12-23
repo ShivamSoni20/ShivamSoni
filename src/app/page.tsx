@@ -7,6 +7,8 @@ import ContactCta from '@/components/sections/contact-cta';
 import Projects from '@/components/sections/projects';
 import Contributions from '@/components/sections/contributions';
 
+export const revalidate = 300;
+
 export default function Page() {
   return (
     <main className="journal">

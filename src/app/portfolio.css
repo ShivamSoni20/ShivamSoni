@@ -166,3 +166,7 @@
   .utility time { display:none; }
   .identity { flex-wrap: wrap; }
 }
+
+.pulls > div + div { margin-top: 22px; }
+.pulls button, .pulls > a { display: inline-block; margin: 12px 20px 0 0; font-size: 13px; color: var(--blue); cursor: pointer; }
+.pulls button:hover { text-decoration: underline; }

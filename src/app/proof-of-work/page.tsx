@@ -4,6 +4,8 @@ import { ExternalLink, Github } from 'lucide-react';
 import Link from 'next/link';
 import { projects } from './projects';
 
+export const revalidate = 300;
+
 export default function ProofOfWorkPage() {
   return (
     <>

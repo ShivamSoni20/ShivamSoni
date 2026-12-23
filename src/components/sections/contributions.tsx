@@ -1,28 +1,11 @@
-const contributions = [
-  {
-    description: "checkpointed langgraph verified-job example",
-    status: "merged",
-    url: "https://github.com/armanalabsai/arlcoin.io/pull/565"
-  },
-  {
-    description: "openai agents sdk verified-job example",
-    status: "merged",
-    url: "https://github.com/armanalabsai/arlcoin.io/pull/580"
-  },
-  {
-    description: "n8n verified-job workflow, from seller screening to buyer notification",
-    status: "merged",
-    url: "https://github.com/armanalabsai/arlcoin.io/pull/645"
-  }
-];
+import { fallback, getContributions, searchUrl } from "@/lib/contributions";
+import ContributionList from "./contribution-list";
 
-export default function Contributions() {
+export default async function Contributions() {
+  const initial = await getContributions().catch(() => fallback);
   return <section className="pulls">
     <h2>Open source</h2>
-    <h3>ARL Protocol</h3>
-    <ul>{contributions.map(({url,description,status})=>
-      <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">
-        <b>#{url.split("/").pop()}</b> {description}</a><small>{status}</small>
-      </li>)}</ul>
+    <ContributionList initial={initial} />
+    <a href={searchUrl} target="_blank" rel="noopener noreferrer">All external PRs on GitHub ↗</a>
   </section>;
 }
