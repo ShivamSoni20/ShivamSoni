@@ -35,24 +35,27 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ErrorReporter />
-          <Script
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/route-messenger.js"
-          strategy="afterInteractive"
-          data-target-origin="*"
-          data-message-type="ROUTE_CHANGE"
-          data-include-search-params="true"
-          data-only-in-iframe="true"
-          data-debug="true"
-          data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
-        />
+          {process.env.NODE_ENV === "development" && (
+            <>
+              <ErrorReporter />
+              <Script
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/route-messenger.js"
+                strategy="afterInteractive"
+                data-target-origin="*"
+                data-message-type="ROUTE_CHANGE"
+                data-include-search-params="true"
+                data-only-in-iframe="true"
+                data-debug="true"
+              />
+              <VisualEditsMessenger />
+            </>
+          )}
           <div id="home" data-symbiote-root="" className="folio">
             <div className="sheet">
               <HeaderNavigation />
               <div className="reading">{children}<Footer /></div>
             </div>
           </div>
-          <VisualEditsMessenger />
           <Analytics />
         </ThemeProvider>
       </body>
