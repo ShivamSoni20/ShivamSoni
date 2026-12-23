@@ -39,7 +39,7 @@ I'm Shivam Soni, an AI Engineer based in Indore, Madhya Pradesh, India. I build 
 
 - ARL Protocol — [checkpointed langgraph verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/565) — merged
 - ARL Protocol — [openai agents sdk verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/580) — merged
-- ARL Protocol — [n8n verified-job workflow, from seller screening to buyer notification](https://github.com/armanalabsai/arlcoin.io/pull/645) — in review
+- ARL Protocol — [n8n verified-job workflow, from seller screening to buyer notification](https://github.com/armanalabsai/arlcoin.io/pull/645) — merged
 
 ## Contact
 

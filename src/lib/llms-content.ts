@@ -41,7 +41,7 @@ export const LLMS_TEXT_CONTENT = `# Shivam Soni
 
 - ARL Protocol — [checkpointed langgraph verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/565) — merged
 - ARL Protocol — [openai agents sdk verified-job example](https://github.com/armanalabsai/arlcoin.io/pull/580) — merged
-- ARL Protocol — [n8n verified-job workflow, from seller screening to buyer notification](https://github.com/armanalabsai/arlcoin.io/pull/645) — in review
+- ARL Protocol — [n8n verified-job workflow, from seller screening to buyer notification](https://github.com/armanalabsai/arlcoin.io/pull/645) — merged
 
 ## Full Repository Directory (50+ Projects)
 - [GitHub Repositories](https://github.com/ShivamSoni20?tab=repositories): Complete list of open-source repositories and hackathon builds.

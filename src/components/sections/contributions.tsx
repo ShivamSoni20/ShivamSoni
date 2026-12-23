@@ -11,7 +11,7 @@ const contributions = [
   },
   {
     description: "n8n verified-job workflow, from seller screening to buyer notification",
-    status: "in review",
+    status: "merged",
     url: "https://github.com/armanalabsai/arlcoin.io/pull/645"
   }
 ];
