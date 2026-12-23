@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(home),
   authors: [{ name, url: home }],
   creator: name,
+  verification: {
+    google: "yakUQOn63Y6aJahxN-pm01xVBV8JyfV1KTyh6iEi8Z4",
+    other: { "msvalidate.01": "12BA35FA7E2F34827446AA7DF39B8D03" },
+  },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
